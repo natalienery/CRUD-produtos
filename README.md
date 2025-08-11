@@ -1,57 +1,60 @@
 CRUD de Produtos com Laravel - Documentação
 
-1. INSTRUÇÕES DE INSTALAÇÃO
+CRUD de Produtos - Documentação
+1. Instalação
+Pré-requisitos:
 
-1.1 Pré-requisitos
-- PHP 8.0 ou superior instalado
-- Composer instalado
-- Servidor MySQL
-
-1.2 Configuração Inicial
-
-1. Clone o repositório:
-   git clone [URL_DO_REPOSITORIO] crud-produtos
-   cd crud-produtos
-
-2. Instale as dependências PHP:
-   composer install
-
-3. Configure o ambiente:
-   cp .env.example .env
-   Edite o arquivo .env com suas credenciais de banco de dados:
-
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=nome_do_banco
-   DB_USERNAME=usuario
-   DB_PASSWORD=senha
-
-4. Gere a chave da aplicação:
-   php artisan key:generate
-
-5. Execute as migrações do banco de dados:
-   php artisan migrate
-
-   O que faz:
-
-Executa todas as migrations (migrações) pendentes
-
-Cria as tabelas no banco de dados conforme definido nos arquivos de migration
+PHP 8.0 ou superior
+Composer
+Servidor MySQL
 
 
-2. EXECUTANDO O SISTEMA
+Configuração Inicial
+Clone o repositório:
 
-Para iniciar o servidor de desenvolvimento:
+bash
+git clone https://github.com/natalienery/CRUD-produtos
+
+cd crud-produtos
+
+Instale as dependências:
+composer install
+
+Configure o ambiente:
+cp .env.example .env
+
+Edite o arquivo .env com suas credenciais de banco de dados:
+
+ini
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=produtos
+DB_USERNAME=root
+DB_PASSWORD=root
+
+Gere a chave da aplicação:
+php artisan key
+
+2. Configuração do Banco de Dados
+Crie o banco de dados no MySQL:
+
+sql
+CREATE DATABASE produtos;
+
+Execute as migrações:
+php artisan migrate
+
+3. Executando o Sistema
+Inicie o servidor de desenvolvimento:
 php artisan serve
+
 
 Acesse a aplicação no navegador:
 http://localhost:8000/produtos
 
-3. ESTRUTURA DO PROJETO
-
-Principais arquivos e diretórios:
-
+4. Estrutura do Projeto
+text
 app/
 ├── Models/
 │   └── Produto.php
@@ -74,41 +77,35 @@ resources/
 
 routes/
 └── web.php
+5. Funcionalidades Principais
 
-4. FUNCIONALIDADES PRINCIPAIS
+Cadastro de novos produtos
 
-- Cadastro de novos produtos
-- Listagem completa de produtos
-- Edição de produtos existentes
-- Exclusão de produtos
-- Validação de formulários
+Listagem completa de produtos
 
-5. ROTAS DISPONÍVEIS
+Edição de produtos existentes
 
-Método  Caminho               Descrição
-GET     /produtos             Lista todos os produtos
-GET     /produtos/create      Exibe formulário de cadastro
-POST    /produtos             Processa novo cadastro
-GET     /produtos/{id}/edit   Exibe formulário de edição
-PUT     /produtos/{id}        Processa atualização
-DELETE  /produtos/{id}        Remove um produto
+Exclusão de produtos
 
-6. SOLUÇÃO DE PROBLEMAS
+Validação de formulários
 
-Problema: Rotas não reconhecidas
-Solução:
-1. Limpe o cache: php artisan route:clear
-2. Verifique as rotas: php artisan route:list
+6. Rotas Disponíveis
+Método	Caminho	Descrição
+GET	/produtos	Lista todos os produtos
+GET	/produtos/create	Formulário de cadastro
+POST	/produtos	Processa novo cadastro
+GET	/produtos/{id}/edit	Formulário de edição
+PUT	/produtos/{id}	Processa atualização
+DELETE	/produtos/{id}	Remove um produto
 
-7. TECNOLOGIAS UTILIZADAS
+7. Consultando o Banco de Dados
+Para verificar os dados inseridos:
 
-- Framework Laravel 9+
-- Banco de dados MySQL
-- Bootstrap 5 (para interface opcional)
+Via terminal MySQL:
+mysql -u root -p
+USE produtos;
+SELECT * FROM produtos;
 
-8. PERSONALIZAÇÃO
 
-Para adicionar Bootstrap ao projeto:
-1. composer require laravel/ui
-2. php artisan ui bootstrap
-3. npm install && npm run dev
+
+
